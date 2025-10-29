@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yashi &amp; Mimi — 3 Months ?</title>
+
+  <style>
+    /* ====== Fonts (system) and reset ====== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(160deg,#fff5fb 0%, #fff 30%, #f7f8ff 70%);
+      color: #2b2b3a;
+      -webkit-font-smoothing:antialiased;
+      padding: 30px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    /* main card */
+    .card {
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(60,50,80,0.08);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(200,180,210,0.12);
+    }
+
+    /* soft heart background */
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,182,193,0.15) 0 6%, transparent 7%),
+        radial-gradient(circle at 80% 80%, rgba(255,215,230,0.12) 0 6%, transparent 7%),
+        radial-gradient(circle at 30% 80%, rgba(255,240,245,0.08) 0 8%, transparent 10%);
+      mix-blend-mode: screen;
+      animation: slowShift 18s linear infinite;
+    }
+    @keyframes slowShift {
+      0% { transform: translateY(0) }
+      50% { transform: translateY(-15px) }
+      100% { transform: translateY(0) }
+    }
+
+    header {
+      display: flex;
+      align-items:center;
+      gap:18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(200,180,210,0.08);
+    }
+    .avatar {
+      flex: 0 0 92px;
+      width:92px; height:92px;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 4px solid #ffd9e6;
+      box-shadow: 0 8px 24px rgba(100,60,120,0.06);
+    }
+    .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .title h1 {
+      font-size: 1.3rem;
+      color: #2b2b3a;
+      margin-bottom:6px;
+    }
+    .title p {
+      color: #7b6f86;
+      font-size: 0.95rem;
+    }
+
+    /* gallery */
+    .gallery {
+      display:flex; gap:14px; margin-top:18px; align-items:stretch;
+    }
+    .gallery .photo {
+      flex:1;
+      min-height:220px;
+      background: linear-gradient(180deg,#fff,#fff);
+      border-radius: 14px;
+      overflow:hidden;
+      border: 1px solid rgba(200,180,210,0.06);
+      box-shadow: 0 8px 30px rgba(80,50,90,0.03);
+      transform: translateY(12px);
+      opacity: 0;
+      animation: fadeUp .9s forwards;
+    }
+    .gallery .photo:nth-child(1){ animation-delay: .18s; }
+    .gallery .photo:nth-child(2){ animation-delay: .34s; }
+    .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    @keyframes fadeUp {
+      to { transform:translateY(0); opacity:1 }
+      from { transform:translateY(14px); opacity:0 }
+    }
+
+    /* message box */
+    .messageBox {
+      margin-top:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,250,252,0.98));
+      padding:18px;
+      border-radius: 12px;
+      border:1px solid rgba(200,180,210,0.06);
+      box-shadow: 0 12px 30px rgba(80,50,90,0.04);
+      text-align:left;
+      position:relative;
+      overflow:hidden;
+    }
+    .messageBox .meta {
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      margin-bottom:8px;
+    }
+    .meta .names { font-weight:600; color:#2b2b3a; }
+    .meta .anniv { background: linear-gradient(90deg,#ffd1e6,#ffd9f0); color:#6b2763; padding:6px 10px; border-radius:20px; font-weight:700; font-size:.9rem; }
+
+    .messageText {
+      font-size: 1.05rem;
+      color: #3b2f40;
+      line-height: 1.6;
+      min-height:72px;
+      white-space:pre-wrap;
+      font-family: "Poppins", system-ui;
+      margin-top:6px;
+      letter-spacing: .1px;
+    }
+
+    /* typewriter cursor */
+    .cursor { display:inline-block; width:6px; height:18px; background:#6b2f56; margin-left:6px; vertical-align:middle; animation: blink 1s steps(2) infinite; border-radius:2px; }
+    @keyframes blink { 50%{opacity:0} }
+
+    /* actions */
+    .actions { margin-top:14px; display:flex; gap:10px; justify-content:flex-end; align-items:center; }
+    .btn {
+      background: linear-gradient(90deg,#ffb6d6,#ff91c2);
+      color:#601d3a; padding:10px 14px; border-radius:999px; border:none; cursor:pointer; font-weight:700;
+      box-shadow: 0 10px 30px rgba(255,145,194,0.16);
+    }
+    .btn.secondary {
+      background:transparent; border:1px solid rgba(120,90,110,0.08); color:#6b5568;
+      box-shadow:none; padding:8px 12px;
+    }
+
+    footer {
+      margin-top:18px; text-align:center; color:#7b6f86; font-size:.95rem;
+      border-top:1px solid rgba(200,180,210,0.06); padding-top:12px;
+    }
+
+    /* small responsive */
+    @media (max-width:760px){
+      .gallery{flex-direction:column}
+      .avatar{width:76px;height:76px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" role="main" aria-labelledby="mainTitle">
+    <div class="hearts" aria-hidden="true"></div>
+
+    <header>
+      <div class="avatar"><img id="avatarImg" src="yashi.jpg" alt="Yashi photo"></div>
+      <div class="title">
+        <h1 id="mainTitle">Yashi &amp; Mimi — 3 Months of Friendship</h1>
+        <p>From a simple chat to a beautiful bond — celebrating the moments. ??</p>
+      </div>
+      <div style="margin-left:auto">
+        <button class="btn" id="playBtn" title="Play celebration">Celebrate</button>
+      </div>
+    </header>
+
+    <div class="gallery" aria-hidden="false">
+      <div class="photo"><img id="photo1" src="yashi.jpg" alt="Yashi"></div>
+      <div class="photo"><img id="photo2" src="mimi.jpg" alt="Mimi"></div>
+    </div>
+
+    <div class="messageBox" aria-live="polite">
+      <div class="meta">
+        <div class="names">Yashi ?? Mimi</div>
+        <div class="anniv">3-Month Anniversary</div>
+      </div>
+
+      <div class="messageText" id="messageText"></div>
+      <span class="cursor" id="cursor" aria-hidden="true"></span>
+
+      <div class="actions">
+        <button class="btn secondary" id="downloadBtn">Download Page</button>
+        <button class="btn" id="showFull">Show Full Message</button>
+      </div>
+    </div>
+
+    <footer>Made with ?? by Yashi</footer>
+  </div>
+
+  <script>
+    /* ====== Message content (final English romantic style from you) ====== */
+    const fullMessage = `Our friendship started with just one simple chat.
+As we kept talking, our bond became so beautiful and special.
+Now it’s been 3 months — and these days passed so quickly, but every single moment with you was precious.
+These three months have been amazing, Mimi, and I’ll always cherish them. ??
+
+Happy 3-Month Friendship Anniversary!`;
+
+    /* ====== Typewriter logic ====== */
+    const textEl = document.getElementById('messageText');
+    const cursor = document.getElementById('cursor');
+    let i = 0;
+    let typing = true;
+    function typeStep() {
+      if (i <= fullMessage.length) {
+        textEl.textContent = fullMessage.slice(0, i);
+        i++;
+        // slow on punctuation or newline
+        let delay = 28 + (Math.random()*40);
+        const ch = fullMessage[i-1];
+        if (ch === ',' || ch === '.' || ch === '!' || ch === '?') delay += 160;
+        if (ch === '\n') delay += 160;
+        setTimeout(typeStep, delay);
+        cursor.style.visibility = 'visible';
+      } else {
+        cursor.style.visibility = 'hidden';
+      }
+    }
+    // start when page loads (but allow button to restart)
+    window.addEventListener('load', ()=> setTimeout(typeStep, 600));
+
+    /* ====== Buttons: show full instantly and download ====== */
+    document.getElementById('showFull').addEventListener('click', ()=>{
+      textEl.textContent = fullMessage;
+      cursor.style.visibility = 'hidden';
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'yashi-mimi-3months.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    /* ====== Celebrate button (simple heart float) ====== */
+    document.getElementById('playBtn').addEventListener('click', ()=> {
+      for (let k=0;k<18;k++){
+        setTimeout(()=> { spawnHeart() }, k*90);
+      }
+    });
+
+    function spawnHeart(){
+      const heart = document.createElement('div');
+      heart.style.position='absolute';
+      const left = 40 + Math.random()*50;
+      heart.style.left = left + '%';
+      heart.style.top = (20 + Math.random()*40) + '%';
+      heart.style.pointerEvents='none';
+      heart.style.zIndex = 40;
+      heart.innerHTML = `<svg width="26" height="26" viewBox="0 0 32 29.6" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.6 0c-2.9 0-5.4 1.6-6.6 4C15.8 1.6 13.3 0 10.4 0 4 0 1.5 2.7 1.5 6.1 1.5 10.8 9 16.3 17 24.6 25 16.3 32.5 10.8 32.5 6.1 32.5 2.7 29.9 0 23.6 0z" fill="#ff6b9a"/>
+      </svg>`;
+      document.querySelector('.card').appendChild(heart);
+      heart.style.opacity = 1;
+      heart.style.transform = 'translateY(0) scale(.8)';
+      heart.style.transition = 'transform 1.6s cubic-bezier(.22,.9,.3,1), opacity 1.6s linear';
+      requestAnimationFrame(()=> {
+        heart.style.transform = 'translateY(-180px) scale(1.4)';
+        heart.style.opacity = 0;
+      });
+      setTimeout(()=> heart.remove(), 1700);
+    }
+
+    /* ====== Accessibility: if images missing, show placeholders ====== */
+    const img1 = document.getElementById('photo1');
+    const img2 = document.getElementById('photo2');
+    img1.addEventListener('error', ()=> img1.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="%23ffdfe9"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="%236b3b5b">Yashi photo</text></svg>');
+    img2.addEventListener('error', ()=> img2.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="%23fff5f9"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="%236b3b5b">Mimi photo</text></svg>');
+  </script>
+</body>
+</html>
